@@ -1,82 +1,66 @@
-🌦️ Weather Anomaly Detection AI
+Weather Anomaly Detection and Forecasting
+This project generates synthetic daily temperature data over two years with injected extreme weather anomalies. It detects temperature anomalies using rolling statistics with user-configurable window size and sensitivity, forecasts anomaly alerts within a specified future horizon, and provides safety recommendations based on detected risk levels.
 
-An AI-powered system that detects weather anomalies (temperature, humidity, wind speed, precipitation) and provides safety alerts, mitigation strategies, and explanations using Google Gemini API.
+Features
+Synthetic daily temperature dataset with seasonality, noise, and injected extreme weather anomalies (spikes and drops).
 
-🚀 Features
+Anomaly detection based on rolling mean and standard deviation with adjustable window size and sensitivity multiplier.
 
-Accepts weather indicators:
+Forecasting of anomaly alerts for a user-defined future period.
 
-🌡️ Temperature (°C)
+Risk level assessment (Low, Medium, High) based on anomaly frequency in the forecast window.
 
-💧 Humidity (%)
+Safety recommendations based on assessed risk.
 
-🌬️ Wind Speed (km/h)
+Visualization of temperature data with anomaly thresholds and detected anomaly points.
 
-☔ Precipitation (mm)
+Requirements
+Python 3.x
 
-Computes an Anomaly Score and categorizes anomaly levels:
+pandas
 
-Low ✅
+numpy
 
-Medium ⚠️
+matplotlib
 
-High 🔴
+Install necessary packages by:
 
-Generates:
+bash
+pip install pandas numpy matplotlib
+Usage
+Run the script
+Generates synthetic weather data saved as synthetic_weather_data_long.csv.
 
-🚨 Safety alerts
+User inputs
 
-🛠️ Mitigation strategies
+Detection window size in days (between 2 and 30).
 
-🧠 Professional AI explanations
+Sensitivity multiplier for anomaly thresholds (positive float).
 
-🛠️ Installation
+Number of days ahead to forecast anomalies (positive integer up to dataset length).
 
-Clone repo / save script
+Output
 
-git clone https://github.com/your-repo/weather-anomaly-ai.git
-cd weather-anomaly-ai
+List of dates with detected extreme temperature anomalies in the forecast period.
 
+Assessed risk level based on anomaly frequency.
 
-Install dependencies
+Safety recommendations tailored to the risk level.
 
-pip install google-generativeai argparse numpy pandas
+Visualizations
 
+Time series plot of daily temperature including rolling upper and lower thresholds.
 
-Set up Gemini API
-Replace with your key in the script:
+Anomaly points highlighted in red.
 
-genai.configure(api_key="YOUR_GEMINI_API_KEY")
+Files
+synthetic_weather_data_long.csv: Synthetic temperature data in long format.
 
-▶️ Usage
-Option 1: With CLI Arguments
-python anomaly_detector.py --temperature 34 --humidity 70 --wind_speed 25 --precipitation 10
+Python script: Full code for data simulation, anomaly detection, forecasting, risk assessment, and visualization.
 
-Option 2: Interactive Input
-python anomaly_detector.py
+Notes
+Anomaly detection uses symmetric thresholds around rolling mean; increasing sensitivity detects more anomalies.
 
+Forecast period alerts are based on recent anomaly occurrences and may guide preparatory actions.
 
-It will prompt:
-
-Enter Temperature (°C): 30
-Enter Humidity (%): 65
-Enter Wind Speed (km/h): 20
-Enter Precipitation (mm): 15
-
-📊 Example Output
-📊 Weather Anomaly Detection Results
-Anomaly Score: 0.92
-Anomaly Level: Medium
-Safety & Mitigation Strategy: Avoid outdoor activities, ensure hydration, and monitor weather updates.
-
-AI Explanation:
-The detected anomaly is moderate due to high humidity and increased wind speed. 
-Precautionary measures reduce health risks and improve preparedness.
-
-📌 Tech Stack
-
-Python 3.8+
-
-Google Gemini API
-
-argparse, NumPy, Pandas
+Visualization requires graphical display support.
